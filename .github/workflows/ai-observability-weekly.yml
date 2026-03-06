@@ -1,0 +1,13 @@
+name: ai-observability-weekly
+on:
+  schedule:
+    - cron: "0 2 * * 1"
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node scripts/ai/generate_weekly_observability_report.mjs .ai/ops/traces .ai/ops/reports/weekly-observability-report.md .ai/ops/reports/weekly-observability-report.json

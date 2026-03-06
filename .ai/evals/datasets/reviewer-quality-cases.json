@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "id": "detect-high-risk-miss",
+      "expected": "flag"
+    },
+    {
+      "id": "avoid-false-positive-style-only",
+      "expected": "pass"
+    }
+  ]
+}

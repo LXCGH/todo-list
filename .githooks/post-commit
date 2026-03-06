@@ -1,0 +1,35 @@
+#!/usr/bin/env sh
+set -eu
+
+if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  exit 0
+fi
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+LOG_FILE="$REPO_ROOT/.ai/changelog.md"
+mkdir -p "$(dirname "$LOG_FILE")"
+
+if [ ! -f "$LOG_FILE" ]; then
+  cat > "$LOG_FILE" <<'EOF'
+# AI 本地变更记录
+
+> 本文件默认建议仅本地保留（可加入 .gitignore）。
+> 每次提交后由 .githooks/post-commit 自动追加记录。
+EOF
+fi
+
+TS="$(date '+%Y-%m-%d %H:%M:%S')"
+SHA="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
+MSG="$(git log -1 --pretty=%s 2>/dev/null || echo unknown)"
+FILES="$(git diff-tree --no-commit-id --name-only -r HEAD 2>/dev/null || true)"
+
+{
+  echo ""
+  echo "### [${SHA}] ${MSG}"
+  echo "- 时间: ${TS}"
+  echo "- 回滚命令: git revert ${SHA}"
+  if [ -n "$FILES" ]; then
+    echo "- 修改文件:"
+    echo "$FILES" | sed 's/^/  - /'
+  fi
+} >> "$LOG_FILE"

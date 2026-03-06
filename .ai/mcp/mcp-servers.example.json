@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "demo-local": {
+      "transport": "stdio",
+      "command": "node",
+      "args": [
+        "./tools/mcp-demo/server.mjs"
+      ],
+      "_comment": "本地 MCP demo，无需凭证"
+    }
+  }
+}

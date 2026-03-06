@@ -1,0 +1,5 @@
+{
+  "minPassRate": 0.8,
+  "minCriticalPassRate": 1,
+  "maxReviewerFalsePositiveRate": 0.2
+}

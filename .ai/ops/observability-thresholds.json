@@ -1,0 +1,4 @@
+{
+  "maxFailureRate": 0.2,
+  "maxP95Seconds": 60
+}

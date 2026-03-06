@@ -1,0 +1,5 @@
+{
+  "approved": true,
+  "reason": "业务必要且已评审",
+  "targetCommit": "<commit-sha>"
+}

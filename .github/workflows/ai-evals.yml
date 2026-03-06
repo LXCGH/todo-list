@@ -1,0 +1,19 @@
+name: ai-evals
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+jobs:
+  ai-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node scripts/ai/run_evals.mjs .ai/evals/datasets/golden-cases.json .ai/evals/reports/latest-metrics.json
+      - run: node scripts/ai/check_eval_thresholds.mjs .ai/evals/thresholds.json .ai/evals/reports/latest-metrics.json
+      - run: node scripts/ai/check_change_radius.mjs .ai/rules/change-radius-thresholds.json .ai/ops/change-radius-ack.json .ai/evals/reports/change-radius.json
+      - run: node scripts/ai/check_high_risk_ack.mjs .ai/ops/risk-ack.json

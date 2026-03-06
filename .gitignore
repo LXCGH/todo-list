@@ -1,0 +1,14 @@
+
+
+# AI standards skill (auto)
+.ai/changelog.md
+.ai/ops/traces/
+.ai/ops/wip-changelog.md
+.ai/evals/reports/latest-metrics.json
+.ai/evals/reports/latest-cases.json
+.ai/evals/reports/reviewer-quality.json
+.ai/evals/reports/change-radius.json
+.ai/ops/traces/daily-metrics.json
+.ai/ops/reports/
+.ai/compat/agents-skills/
+.ai/mcp/*.local.json

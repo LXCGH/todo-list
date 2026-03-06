@@ -1,0 +1,13 @@
+{
+  "required": [
+    "ts",
+    "agent",
+    "task",
+    "status"
+  ],
+  "optional": [
+    "cost",
+    "tokens",
+    "reason"
+  ]
+}

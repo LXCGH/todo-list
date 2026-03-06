@@ -1,0 +1,11 @@
+stages:
+  - ai_validate
+
+ai_validate:
+  stage: ai_validate
+  image: node:20
+  script:
+    - node scripts/ai/run_evals.mjs .ai/evals/datasets/golden-cases.json .ai/evals/reports/latest-metrics.json
+    - node scripts/ai/check_eval_thresholds.mjs .ai/evals/thresholds.json .ai/evals/reports/latest-metrics.json
+    - node scripts/ai/check_change_radius.mjs .ai/rules/change-radius-thresholds.json .ai/ops/change-radius-ack.json .ai/evals/reports/change-radius.json
+    - node scripts/ai/check_high_risk_ack.mjs .ai/ops/risk-ack.json
